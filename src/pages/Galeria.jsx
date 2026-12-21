@@ -24,10 +24,22 @@ export default function Galeria() {
   if (cargando) return <p>Cargando obras…</p>;
   if (error) return <p>{error}</p>;
 
-  return (
+    return (
     <section>
       <h1>Obras</h1>
-      <p>{obras.length} obras cargadas</p>
+      {obras.length === 0 ? (
+        <p>No hay obras que mostrar.</p>
+      ) : (
+        <ul>
+          {obras.map((obra) => (
+            <li key={obra.id}>
+              {obra.imagen && <img src={obra.imagen} alt={obra.titulo} width="120" />}
+              <h3>{obra.titulo}</h3>
+              <p>{obra.artista?.nombre ?? 'Artista desconocido'}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
