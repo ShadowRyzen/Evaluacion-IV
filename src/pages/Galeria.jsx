@@ -10,20 +10,6 @@ export default function Galeria() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    async function cargarObras() {
-      try {
-        const res = await api.get('/obras/');
-        setObras(res.data); 
-      } catch (e) {
-        setError(procesarError(e).mensaje);
-      } finally {
-        setCargando(false);
-      }
-    }
-    cargarObras();
-  }, []);
-
-  useEffect(() => {
     async function cargarArtistas() {
       try {
         const res = await api.get('/artistas/');
@@ -35,8 +21,24 @@ export default function Galeria() {
     cargarArtistas();
   }, []);
 
-  if (cargando) return <p>Cargando obras…</p>;
-  if (error) return <p>{error}</p>;
+  
+  useEffect(() => {
+    async function cargarObras() {
+      setCargando(true);
+      try {
+        const res = await api.get('/obras/', {
+          params: { artista: filtroArtista || undefined },
+        });
+        setObras(res.data);
+        setError('');
+      } catch (e) {
+        setError(procesarError(e).mensaje);
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarObras();
+  }, [filtroArtista]);
 
   return (
     <section>
@@ -52,7 +54,11 @@ export default function Galeria() {
         </select>
       </label>
 
-      {obras.length === 0 ? (
+      {error && <p>{error}</p>}
+
+      {cargando ? (
+        <p>Cargando obras…</p>
+      ) : obras.length === 0 ? (
         <p>No hay obras que mostrar.</p>
       ) : (
         <ul>
