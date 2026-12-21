@@ -1,5 +1,5 @@
 import { Routes, Route, NavLink } from 'react-router-dom';
-import Galeria from './pages/Galeria.jsx';
+import Galeria from './pages/galeria.jsx';
 
 export default function App() {
   return (
