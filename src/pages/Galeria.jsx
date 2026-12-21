@@ -2,15 +2,12 @@ import { useEffect, useState } from 'react';
 import api from '../api';
 import { procesarError } from '../utils/errores';
 
-
-
 export default function Galeria() {
   const [obras, setObras] = useState([]);
   const [artistas, setArtistas] = useState([]);
+  const [filtroArtista, setFiltroArtista] = useState('');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
-
-
 
   useEffect(() => {
     async function cargarObras() {
@@ -25,7 +22,6 @@ export default function Galeria() {
     }
     cargarObras();
   }, []);
-
 
   useEffect(() => {
     async function cargarArtistas() {
@@ -42,9 +38,20 @@ export default function Galeria() {
   if (cargando) return <p>Cargando obras…</p>;
   if (error) return <p>{error}</p>;
 
-    return (
+  return (
     <section>
       <h1>Obras</h1>
+
+      <label>
+        Artista:{' '}
+        <select value={filtroArtista} onChange={(e) => setFiltroArtista(e.target.value)}>
+          <option value="">Todos</option>
+          {artistas.map((a) => (
+            <option key={a.id} value={a.id}>{a.nombre}</option>
+          ))}
+        </select>
+      </label>
+
       {obras.length === 0 ? (
         <p>No hay obras que mostrar.</p>
       ) : (
