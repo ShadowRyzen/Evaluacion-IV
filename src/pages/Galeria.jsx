@@ -36,6 +36,7 @@ export default function Galeria() {
               {obra.imagen && <img src={obra.imagen} alt={obra.titulo} width="120" />}
               <h3>{obra.titulo}</h3>
               <p>{obra.artista?.nombre ?? 'Artista desconocido'}</p>
+              <p>{obra.categoria?.nombre ?? 'Sin categoría'}</p>
             </li>
           ))}
         </ul>
