@@ -5,6 +5,7 @@ import { procesarError } from '../utils/errores';
 export default function Galeria() {
   const [obras, setObras] = useState([]);
   const [artistas, setArtistas] = useState([]);
+  const [categorias, setCategorias] = useState([]);
   const [filtroArtista, setFiltroArtista] = useState('');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
@@ -21,7 +22,18 @@ export default function Galeria() {
     cargarArtistas();
   }, []);
 
-  
+  useEffect(() => {
+    async function cargarCategorias() {
+      try {
+        const res = await api.get('/categorias/');
+        setCategorias(res.data);
+      } catch (e) {
+        setError(procesarError(e).mensaje);
+      }
+    }
+    cargarCategorias();
+  }, []);
+
   useEffect(() => {
     async function cargarObras() {
       setCargando(true);
