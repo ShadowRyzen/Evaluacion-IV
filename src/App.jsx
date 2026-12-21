@@ -1,4 +1,5 @@
 import { Routes, Route, NavLink } from 'react-router-dom';
+import Galeria from './pages/Galeria.jsx';
 
 export default function App() {
   return (
@@ -11,7 +12,7 @@ export default function App() {
       </nav>
 
       <Routes>
-        <Route path="/" element={<h1>Obras</h1>} />
+        <Route path="/" element={<Galeria />} />
         <Route path="/artistas" element={<h1>Artistas</h1>} />
         <Route path="/categorias" element={<h1>Categorías</h1>} />
         <Route path="/exposiciones" element={<h1>Exposiciones</h1>} />
