@@ -7,6 +7,7 @@ export default function Galeria() {
   const [artistas, setArtistas] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [filtroArtista, setFiltroArtista] = useState('');
+  const [filtroCategoria, setFiltroCategoria] = useState('');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
 
@@ -62,6 +63,16 @@ export default function Galeria() {
           <option value="">Todos</option>
           {artistas.map((a) => (
             <option key={a.id} value={a.id}>{a.nombre}</option>
+          ))}
+        </select>
+      </label>{' '}
+
+      <label>
+        Categoría:{' '}
+        <select value={filtroCategoria} onChange={(e) => setFiltroCategoria(e.target.value)}>
+          <option value="">Todas</option>
+          {categorias.map((c) => (
+            <option key={c.id} value={c.id}>{c.nombre}</option>
           ))}
         </select>
       </label>
