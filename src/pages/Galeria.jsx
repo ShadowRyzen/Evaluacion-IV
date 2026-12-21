@@ -2,10 +2,15 @@ import { useEffect, useState } from 'react';
 import api from '../api';
 import { procesarError } from '../utils/errores';
 
+
+
 export default function Galeria() {
   const [obras, setObras] = useState([]);
+  const [artistas, setArtistas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
+
+
 
   useEffect(() => {
     async function cargarObras() {
@@ -19,6 +24,19 @@ export default function Galeria() {
       }
     }
     cargarObras();
+  }, []);
+
+
+  useEffect(() => {
+    async function cargarArtistas() {
+      try {
+        const res = await api.get('/artistas/');
+        setArtistas(res.data);
+      } catch (e) {
+        setError(procesarError(e).mensaje);
+      }
+    }
+    cargarArtistas();
   }, []);
 
   if (cargando) return <p>Cargando obras…</p>;
