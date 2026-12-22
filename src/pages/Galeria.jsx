@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api';
+import { Link } from 'react-router-dom';
 import { procesarError } from '../utils/errores';
 
 export default function Galeria() {
@@ -91,7 +92,7 @@ export default function Galeria() {
           {obras.map((obra) => (
             <li key={obra.id}>
               {obra.imagen && <img src={obra.imagen} alt={obra.titulo} width="120" />}
-              <h3>{obra.titulo}</h3>
+              <h3><Link to={`/obras/${obra.id}`}>{obra.titulo}</Link></h3>
               <p>{obra.artista?.nombre ?? 'Artista desconocido'}</p>
               <p>{obra.categoria?.nombre ?? 'Sin categoría'}</p>
             </li>
