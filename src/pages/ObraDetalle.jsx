@@ -34,6 +34,12 @@ export default function ObraDetalle() {
     <section>
       <Link to="/">← Volver a la galería</Link>
       <h1>{obra.titulo}</h1>
+
+      {obra.imagen && <img src={obra.imagen} alt={obra.titulo} width="300" />}
+
+      <p>Artista: {obra.artista?.nombre ?? 'Artista desconocido'}</p>
+      <p>Categoría: {obra.categoria?.nombre ?? 'Sin categoría'}</p>
+      <p>{obra.descripcion || 'Sin descripción.'}</p>
     </section>
   );
 }
