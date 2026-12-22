@@ -40,7 +40,10 @@ export default function Galeria() {
       setCargando(true);
       try {
         const res = await api.get('/obras/', {
-          params: { artista: filtroArtista || undefined },
+          params: {
+            artista: filtroArtista || undefined,
+            categoria: filtroCategoria || undefined,
+          },
         });
         setObras(res.data);
         setError('');
@@ -51,7 +54,7 @@ export default function Galeria() {
       }
     }
     cargarObras();
-  }, [filtroArtista]);
+  }, [filtroArtista, filtroCategoria]);
 
   return (
     <section>
