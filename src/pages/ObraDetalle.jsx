@@ -8,7 +8,6 @@ export default function ObraDetalle() {
   const [obra, setObra] = useState(null);
   const [error, setError] = useState('');
   const [recarga, setRecarga] = useState(0); 
-
   const [autor, setAutor] = useState('');
   const [texto, setTexto] = useState('');
   const [errores, setErrores] = useState({});
@@ -48,13 +47,28 @@ export default function ObraDetalle() {
       setTexto('');
       setErrores({});
       setMensajeForm('');
-      setRecarga((n) => n + 1); 
+      setRecarga((n) => n + 1);
     } catch (err) {
       const { campos, mensaje } = procesarError(err);
       
       setErrores({ autor: campos.autor?.[0], texto: campos.texto?.[0] });
       setMensajeForm(mensaje);
     }
+  }
+
+  async function eliminarComentario(comentario) {
+    if (!confirm('¿Eliminar este comentario?')) return;
+    try {
+      await api.delete(`/comentarios/${comentario.id}/`); 
+    } catch (err) {
+      const { status, mensaje } = procesarError(err);
+      
+      if (status !== 404) {
+        setMensajeForm(mensaje);
+        return;
+      }
+    }
+    setRecarga((n) => n + 1);
   }
 
   if (error) {
@@ -84,7 +98,8 @@ export default function ObraDetalle() {
           {obra.comentarios.map((c) => (
             <li key={c.id}>
               <strong>{c.autor}:</strong> {c.texto}{' '}
-              <small>· {new Date(c.fecha).toLocaleDateString('es-CL')}</small>
+              <small>· {new Date(c.fecha).toLocaleDateString('es-CL')}</small>{' '}
+              <button type="button" onClick={() => eliminarComentario(c)}>Eliminar</button>
             </li>
           ))}
         </ul>
