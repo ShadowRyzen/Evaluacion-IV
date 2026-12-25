@@ -17,6 +17,7 @@ export default function App() {
         <Route path="/" element={<Galeria />} />
         <Route path="/obras/:id" element={<ObraDetalle />} />
         <Route path="/obras/nueva" element={<ObraForm />} />
+        <Route path="/obras/:id/editar" element={<ObraForm />} />
         <Route path="/artistas" element={<h1>Artistas</h1>} />
         <Route path="/categorias" element={<h1>Categorías</h1>} />
         <Route path="/exposiciones" element={<h1>Exposiciones</h1>} />

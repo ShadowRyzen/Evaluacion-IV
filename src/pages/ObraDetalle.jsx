@@ -91,6 +91,7 @@ export default function ObraDetalle() {
       <p>Artista: {obra.artista?.nombre ?? 'Artista desconocido'}</p>
       <p>Categoría: {obra.categoria?.nombre ?? 'Sin categoría'}</p>
       <p>{obra.descripcion || 'Sin descripción.'}</p>
+      <p><Link to={`/obras/${obra.id}/editar`}>Editar obra</Link></p>
 
       <h2>Comentarios ({obra.comentarios?.length ?? 0})</h2>
       {obra.comentarios?.length ? (
