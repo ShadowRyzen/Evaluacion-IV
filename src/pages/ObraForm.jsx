@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api';
-import { procesarError } from '../utils/errores.js';
+import { procesarError } from '../utils/errores';
 
 export default function ObraForm() {
+  const { id } = useParams();
+  const editando = Boolean(id);
   const navigate = useNavigate();
+
   const [artistas, setArtistas] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [titulo, setTitulo] = useState('');
@@ -17,17 +20,26 @@ export default function ObraForm() {
   const [enviando, setEnviando] = useState(false);
 
   useEffect(() => {
-    async function cargarOpciones() {
+    async function cargarDatos() {
       try {
         const [a, c] = await Promise.all([api.get('/artistas/'), api.get('/categorias/')]);
         setArtistas(a.data);
         setCategorias(c.data);
+
+        
+        if (editando) {
+          const { data } = await api.get(`/obras/${id}/`);
+          setTitulo(data.titulo);
+          setDescripcion(data.descripcion ?? '');
+          setArtista(data.artista?.id ?? '');
+          setCategoria(data.categoria?.id ?? '');
+        }
       } catch (e) {
         setError(procesarError(e).mensaje);
       }
     }
-    cargarOpciones();
-  }, []);
+    cargarDatos();
+  }, [id, editando]);
 
   async function enviar(e) {
     e.preventDefault();
@@ -40,18 +52,34 @@ export default function ObraForm() {
       return;
     }
 
-    
-    const formData = new FormData();
-    formData.append('titulo', titulo.trim());
-    formData.append('descripcion', descripcion);
-    formData.append('artista', artista);
-    if (categoria) formData.append('categoria', categoria);
-    if (imagen) formData.append('imagen', imagen);
-
     setEnviando(true);
     try {
-      await api.post('/obras/', formData);
-      navigate('/');
+      if (editando && !imagen) {
+        // Sin imagen nueva, PATCH acepta JSON
+        await api.patch(`/obras/${id}/`, {
+          titulo: titulo.trim(),
+          descripcion,
+          artista: Number(artista),
+          categoria: categoria ? Number(categoria) : null,
+        });
+        navigate(`/obras/${id}`);
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('titulo', titulo.trim());
+      formData.append('descripcion', descripcion);
+      formData.append('artista', artista);
+      if (categoria) formData.append('categoria', categoria);
+      if (imagen) formData.append('imagen', imagen);
+
+      if (editando) {
+        await api.patch(`/obras/${id}/`, formData);
+        navigate(`/obras/${id}`);
+      } else {
+        await api.post('/obras/', formData);
+        navigate('/');
+      }
     } catch (err) {
       const { campos, mensaje } = procesarError(err);
       setErrores({
@@ -67,8 +95,8 @@ export default function ObraForm() {
 
   return (
     <section>
-      <Link to="/">← Volver a la galería</Link>
-      <h1>Nueva obra</h1>
+      <Link to={editando ? `/obras/${id}` : '/'}>← Volver</Link>
+      <h1>{editando ? 'Editar obra' : 'Nueva obra'}</h1>
       {error && <p>{error}</p>}
 
       <form onSubmit={enviar} noValidate>
@@ -105,7 +133,7 @@ export default function ObraForm() {
         </label>
 
         <label>
-          Imagen
+          Imagen {editando && '(déjala vacía para conservar la actual)'}
           <input type="file" accept="image/*" onChange={(e) => setImagen(e.target.files[0] ?? null)} />
         </label>
         {errores.imagen && <small>{errores.imagen}</small>}
