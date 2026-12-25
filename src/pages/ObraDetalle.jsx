@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import api from '../api';
 import { procesarError } from '../utils/errores';
 
 export default function ObraDetalle() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [obra, setObra] = useState(null);
   const [error, setError] = useState('');
-  const [recarga, setRecarga] = useState(0); 
+  const [recarga, setRecarga] = useState(0);
   const [autor, setAutor] = useState('');
   const [texto, setTexto] = useState('');
   const [errores, setErrores] = useState({});
@@ -28,7 +29,6 @@ export default function ObraDetalle() {
   async function comentar(e) {
     e.preventDefault();
 
-    
     const nuevos = {};
     if (!autor.trim()) nuevos.autor = 'Escribe tu nombre.';
     if (!texto.trim()) nuevos.texto = 'El comentario no puede estar vacío.';
@@ -50,7 +50,6 @@ export default function ObraDetalle() {
       setRecarga((n) => n + 1);
     } catch (err) {
       const { campos, mensaje } = procesarError(err);
-      
       setErrores({ autor: campos.autor?.[0], texto: campos.texto?.[0] });
       setMensajeForm(mensaje);
     }
@@ -59,16 +58,27 @@ export default function ObraDetalle() {
   async function eliminarComentario(comentario) {
     if (!confirm('¿Eliminar este comentario?')) return;
     try {
-      await api.delete(`/comentarios/${comentario.id}/`); 
+      await api.delete(`/comentarios/${comentario.id}/`);
     } catch (err) {
       const { status, mensaje } = procesarError(err);
-      
       if (status !== 404) {
         setMensajeForm(mensaje);
         return;
       }
     }
     setRecarga((n) => n + 1);
+  }
+
+  async function eliminarObra() {
+    if (!confirm('¿Eliminar esta obra y todos sus comentarios?')) return;
+    try {
+      await api.delete(`/obras/${id}/`);
+      navigate('/');
+    } catch (err) {
+      const { status, mensaje } = procesarError(err);
+      if (status === 404) navigate('/');
+      else setError(mensaje);
+    }
   }
 
   if (error) {
@@ -91,7 +101,11 @@ export default function ObraDetalle() {
       <p>Artista: {obra.artista?.nombre ?? 'Artista desconocido'}</p>
       <p>Categoría: {obra.categoria?.nombre ?? 'Sin categoría'}</p>
       <p>{obra.descripcion || 'Sin descripción.'}</p>
-      <p><Link to={`/obras/${obra.id}/editar`}>Editar obra</Link></p>
+
+      <p>
+        <Link to={`/obras/${obra.id}/editar`}>Editar obra</Link>{' '}
+        <button type="button" onClick={eliminarObra}>Eliminar obra</button>
+      </p>
 
       <h2>Comentarios ({obra.comentarios?.length ?? 0})</h2>
       {obra.comentarios?.length ? (
