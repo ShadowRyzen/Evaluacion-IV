@@ -60,6 +60,7 @@ export default function Galeria() {
   return (
     <section>
       <h1>Obras</h1>
+      <p><Link to="/obras/nueva">+ Nueva obra</Link></p>
 
       <label>
         Artista:{' '}
