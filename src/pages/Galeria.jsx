@@ -57,6 +57,22 @@ export default function Galeria() {
     cargarObras();
   }, [filtroArtista, filtroCategoria]);
 
+  async function eliminarObra(obra) {
+    if (!confirm(`¿Eliminar "${obra.titulo}" y sus comentarios?`)) return;
+    try {
+      await api.delete(`/obras/${obra.id}/`); 
+      setObras((previas) => previas.filter((o) => o.id !== obra.id));
+    } catch (e) {
+      const { status, mensaje } = procesarError(e);
+      if (status === 404) {
+        
+        setObras((previas) => previas.filter((o) => o.id !== obra.id));
+      } else {
+        setError(mensaje);
+      }
+    }
+  }
+
   return (
     <section>
       <h1>Obras</h1>
@@ -89,13 +105,14 @@ export default function Galeria() {
       ) : obras.length === 0 ? (
         <p>No hay obras que mostrar.</p>
       ) : (
-        <ul>
+        <ul className="grid">
           {obras.map((obra) => (
-            <li key={obra.id}>
+            <li key={obra.id} className="card">
               {obra.imagen && <img src={obra.imagen} alt={obra.titulo} width="120" />}
               <h3><Link to={`/obras/${obra.id}`}>{obra.titulo}</Link></h3>
               <p>{obra.artista?.nombre ?? 'Artista desconocido'}</p>
               <p>{obra.categoria?.nombre ?? 'Sin categoría'}</p>
+              <button type="button" onClick={() => eliminarObra(obra)}>Eliminar</button>
             </li>
           ))}
         </ul>
