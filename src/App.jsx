@@ -3,6 +3,7 @@ import Galeria from './pages/Galeria.jsx';
 import ObraDetalle from './pages/ObraDetalle.jsx';
 import ObraForm from './pages/ObraForm.jsx';
 import Artistas from './pages/Artistas.jsx';
+import ArtistaPerfil from './pages/ArtistaPerfil.jsx';
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/obras/:id" element={<ObraDetalle />} />
         <Route path="/obras/:id/editar" element={<ObraForm />} />
         <Route path="/artistas" element={<Artistas />} />
+        <Route path="/artistas/:id" element={<ArtistaPerfil />} />
         <Route path="/categorias" element={<h1>Categorías</h1>} />
         <Route path="/exposiciones" element={<h1>Exposiciones</h1>} />
         <Route path="*" element={<p>Página no encontrada.</p>} />
