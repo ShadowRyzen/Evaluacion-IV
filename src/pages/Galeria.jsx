@@ -60,12 +60,12 @@ export default function Galeria() {
   async function eliminarObra(obra) {
     if (!confirm(`¿Eliminar "${obra.titulo}" y sus comentarios?`)) return;
     try {
-      await api.delete(`/obras/${obra.id}/`); // 204 sin cuerpo
+      await api.delete(`/obras/${obra.id}/`); 
       setObras((previas) => previas.filter((o) => o.id !== obra.id));
     } catch (e) {
       const { status, mensaje } = procesarError(e);
       if (status === 404) {
-        // Ya no existe: la sacamos de la lista igual
+       
         setObras((previas) => previas.filter((o) => o.id !== obra.id));
       } else {
         setError(mensaje);

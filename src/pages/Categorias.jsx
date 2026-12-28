@@ -23,10 +23,12 @@ export default function Categorias() {
 
   async function crear(e) {
     e.preventDefault();
+
     if (!nombre.trim()) {
       setErrorNombre('El nombre es obligatorio.');
       return;
     }
+
     try {
       await api.post('/categorias/', { nombre: nombre.trim() });
       setNombre('');
@@ -41,25 +43,42 @@ export default function Categorias() {
   }
 
   return (
-    <section>
+    <section className="gestion-page">
       <h1>Categorías</h1>
+
       {error && <p>{error}</p>}
 
-      <ul>
-        {categorias.map((c) => (
-          <li key={c.id}>{c.nombre}</li>
-        ))}
-      </ul>
+      <div className="gestion-columnas">
+        <form className="gestion-formulario" onSubmit={crear} noValidate>
+          <h3>Nueva categoría</h3>
 
-      <form onSubmit={crear} noValidate>
-        <h3>Nueva categoría</h3>
-        <label>
-          Nombre
-          <input value={nombre} onChange={(e) => setNombre(e.target.value)} />
-        </label>
-        {errorNombre && <small>{errorNombre}</small>}
-        <button type="submit">Crear</button>
-      </form>
+          <label>
+            Nombre
+            <input
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+            />
+          </label>
+
+          {errorNombre && <small>{errorNombre}</small>}
+
+          <button type="submit">Crear</button>
+        </form>
+
+        <div className="gestion-listado">
+          <h2>Categorías registradas</h2>
+
+          {categorias.length === 0 ? (
+            <p>No hay categorías todavía.</p>
+          ) : (
+            <ul>
+              {categorias.map((c) => (
+                <li key={c.id}>{c.nombre}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

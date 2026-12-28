@@ -26,12 +26,15 @@ export default function Artistas() {
     const ok = confirm(
       `¿Eliminar a ${artista.nombre}? También se eliminarán TODAS sus obras y los comentarios de esas obras.`,
     );
+
     if (!ok) return;
+
     try {
       await api.delete(`/artistas/${artista.id}/`);
       setArtistas((previos) => previos.filter((a) => a.id !== artista.id));
     } catch (e) {
       const { status, mensaje } = procesarError(e);
+
       if (status === 404) {
         setArtistas((previos) => previos.filter((a) => a.id !== artista.id));
       } else {
@@ -44,8 +47,13 @@ export default function Artistas() {
 
   return (
     <section>
-      <h1>Artistas</h1>
-      <p><Link to="/artistas/nuevo">+ Nuevo artista</Link></p>
+      <div className="encabezado">
+        <h1>Artistas</h1>
+        <Link to="/artistas/nuevo" className="btn btn-nuevo">
+          + Nuevo artista
+        </Link>
+      </div>
+
       {error && <p>{error}</p>}
 
       {artistas.length === 0 ? (
@@ -57,7 +65,9 @@ export default function Artistas() {
               <Link to={`/artistas/${a.id}`}>{a.nombre}</Link>
               <p>{a.contacto || 'Sin contacto'}</p>
               <Link to={`/artistas/${a.id}/editar`}>Editar</Link>{' '}
-              <button type="button" onClick={() => eliminarArtista(a)}>Eliminar</button>
+              <button type="button" onClick={() => eliminarArtista(a)}>
+                Eliminar
+              </button>
             </li>
           ))}
         </ul>
