@@ -1,81 +1,94 @@
 body {
   margin: 0;
-  background-color: #f5f5f0;
-  color: #2b2b2b;
+  background-color: #fafaf8;
+  color: #1a1a1a;
   font-family: 'Segoe UI', Arial, sans-serif;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 #root {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 0 20px 40px;
+  padding: 0 24px 60px;
 }
 
 nav {
   display: flex;
-  gap: 8px;
-  background-color: #2b2b2b;
-  margin: 0 -20px 25px;
-  padding: 14px 20px;
+  gap: 28px;
+  padding: 22px 0;
+  border-bottom: 1px solid #e5e5e0;
+  margin-bottom: 40px;
 }
 
 nav a {
-  color: #ddd;
+  color: #888;
   text-decoration: none;
-  padding: 5px 12px;
-  border-radius: 4px;
-}
-
-nav a:hover {
-  background-color: #444;
-}
-
-nav a.active {
-  background-color: #c8553d;
-  color: white;
-}
-
-h1 {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-h2 {
-  margin-top: 35px;
-  border-bottom: 2px solid #c8553d;
+  font-weight: 500;
   padding-bottom: 4px;
 }
 
+nav a:hover {
+  color: #1a1a1a;
+}
+
+nav a.active {
+  color: #1a1a1a;
+  border-bottom: 2px solid #1a1a1a;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 600;
+  margin: 0;
+}
+
+h2 {
+  margin-top: 45px;
+  font-size: 20px;
+  font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e5e0;
+}
+
 a {
-  color: #c8553d;
+  color: #1a1a1a;
 }
 
 img {
   max-width: 100%;
+  border-radius: 6px;
 }
 
 ul {
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
 }
 
 li {
-  margin-bottom: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e5e0;
 }
 
 label {
   display: block;
-  margin: 10px 0 4px;
-  font-weight: bold;
-  font-size: 14px;
+  margin: 14px 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
 }
 
 input, select, textarea {
-  padding: 7px;
-  border: 1px solid #aaa;
-  border-radius: 4px;
+  padding: 9px 10px;
+  border: 1px solid #d5d5d0;
+  border-radius: 6px;
+  background-color: white;
   font-family: inherit;
   font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1a1a1a;
 }
 
 textarea {
@@ -84,31 +97,61 @@ textarea {
 }
 
 button {
-  background-color: #c8553d;
+  background-color: #1a1a1a;
   color: white;
   border: none;
-  padding: 7px 14px;
-  border-radius: 4px;
+  padding: 9px 18px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
 }
 
 button:hover {
-  background-color: #a8432e;
+  background-color: #444;
 }
 
 button:disabled {
-  background-color: #999;
+  background-color: #bbb;
   cursor: not-allowed;
 }
 
-form {
-  background-color: white;
-  border: 1px solid #ddd;
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid #1a1a1a;
   border-radius: 6px;
-  padding: 5px 20px 20px;
-  max-width: 500px;
-  margin-top: 25px;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background-color: #1a1a1a;
+  color: white;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.filtros {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.filtros label {
+  margin: 0;
+}
+
+form {
+  max-width: 480px;
+  margin-top: 40px;
 }
 
 form input, form select {
@@ -117,25 +160,26 @@ form input, form select {
 }
 
 form button {
-  margin-top: 15px;
+  margin-top: 20px;
 }
 
 form small {
   display: block;
-  color: #c00;
-  margin-top: 3px;
+  color: #b3261e;
+  margin-top: 4px;
 }
 
 fieldset {
-  margin-top: 12px;
-  border: 1px solid #ccc;
+  margin-top: 16px;
+  border: 1px solid #d5d5d0;
+  border-radius: 6px;
   max-height: 160px;
   overflow: auto;
 }
 
 fieldset label {
   font-weight: normal;
-  margin: 4px 0;
+  margin: 5px 0;
 }
 
 fieldset input {
@@ -143,39 +187,52 @@ fieldset input {
 }
 
 .grid {
-  list-style: none;
-  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
+  gap: 32px 24px;
 }
 
 .card {
-  background-color: white;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 10px;
-  margin: 0;
+  padding: 0;
+  border-bottom: none;
 }
 
 .card img {
   width: 100%;
-  height: 170px;
+  height: 200px;
   object-fit: cover;
-  border-radius: 4px;
 }
 
 .card h3 {
-  margin: 10px 0 4px;
+  margin: 12px 0 2px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card h3 a {
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  text-decoration: underline;
 }
 
 .card p {
-  margin: 2px 0;
-  color: #666;
+  margin: 0;
+  color: #888;
   font-size: 14px;
 }
 
 .card button {
   margin-top: 8px;
-  background-color: #777;
+  padding: 0;
+  background: none;
+  color: #999;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.card button:hover {
+  background: none;
+  color: #b3261e;
 }

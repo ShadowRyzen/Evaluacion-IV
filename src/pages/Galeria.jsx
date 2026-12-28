@@ -60,12 +60,12 @@ export default function Galeria() {
   async function eliminarObra(obra) {
     if (!confirm(`¿Eliminar "${obra.titulo}" y sus comentarios?`)) return;
     try {
-      await api.delete(`/obras/${obra.id}/`); 
+      await api.delete(`/obras/${obra.id}/`); // 204 sin cuerpo
       setObras((previas) => previas.filter((o) => o.id !== obra.id));
     } catch (e) {
       const { status, mensaje } = procesarError(e);
       if (status === 404) {
-        
+        // Ya no existe: la sacamos de la lista igual
         setObras((previas) => previas.filter((o) => o.id !== obra.id));
       } else {
         setError(mensaje);
@@ -75,28 +75,32 @@ export default function Galeria() {
 
   return (
     <section>
-      <h1>Obras</h1>
-      <p><Link to="/obras/nueva">+ Nueva obra</Link></p>
+      <div className="encabezado">
+        <h1>Obras</h1>
+        <Link to="/obras/nueva" className="btn">+ Nueva obra</Link>
+      </div>
 
-      <label>
-        Artista:{' '}
-        <select value={filtroArtista} onChange={(e) => setFiltroArtista(e.target.value)}>
-          <option value="">Todos</option>
-          {artistas.map((a) => (
-            <option key={a.id} value={a.id}>{a.nombre}</option>
-          ))}
-        </select>
-      </label>{' '}
+      <div className="filtros">
+        <label>
+          Artista:{' '}
+          <select value={filtroArtista} onChange={(e) => setFiltroArtista(e.target.value)}>
+            <option value="">Todos</option>
+            {artistas.map((a) => (
+              <option key={a.id} value={a.id}>{a.nombre}</option>
+            ))}
+          </select>
+        </label>
 
-      <label>
-        Categoría:{' '}
-        <select value={filtroCategoria} onChange={(e) => setFiltroCategoria(e.target.value)}>
-          <option value="">Todas</option>
-          {categorias.map((c) => (
-            <option key={c.id} value={c.id}>{c.nombre}</option>
-          ))}
-        </select>
-      </label>
+        <label>
+          Categoría:{' '}
+          <select value={filtroCategoria} onChange={(e) => setFiltroCategoria(e.target.value)}>
+            <option value="">Todas</option>
+            {categorias.map((c) => (
+              <option key={c.id} value={c.id}>{c.nombre}</option>
+            ))}
+          </select>
+        </label>
+      </div>
 
       {error && <p>{error}</p>}
 
@@ -108,7 +112,7 @@ export default function Galeria() {
         <ul className="grid">
           {obras.map((obra) => (
             <li key={obra.id} className="card">
-              {obra.imagen && <img src={obra.imagen} alt={obra.titulo} width="120" />}
+              {obra.imagen && <img src={obra.imagen} alt={obra.titulo} />}
               <h3><Link to={`/obras/${obra.id}`}>{obra.titulo}</Link></h3>
               <p>{obra.artista?.nombre ?? 'Artista desconocido'}</p>
               <p>{obra.categoria?.nombre ?? 'Sin categoría'}</p>
